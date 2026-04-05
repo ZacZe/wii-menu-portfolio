@@ -1,0 +1,20 @@
+.bottomPanelContainer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+}
+
+.bottomPanelSvg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.bottomPanelLine {
+    fill: none;
+    stroke: #36BFED;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
