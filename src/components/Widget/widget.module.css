@@ -1,14 +1,22 @@
-.widget path {
+.widgetContainer {
+    width: 280px;
+}
+
+.widgetSvg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.widgetOutline, .widgetOutlineEmpty {
   fill: transparent;
   stroke: #909090;
-  stroke-width: 2;
+  stroke-width: 3;
   stroke-linejoin: round;
+  transition: ease-in-out 0.25s; 
 }
 
-.widgetContainer {
-
-}
-
-.widget {
-
+.widgetOutline:hover {
+    stroke:#36BFED; 
+    stroke-width: 5;
 }
