@@ -1,10 +1,8 @@
-import Widget from "./components/Widget/widget.jsx";
+import MainMenu from "./components/MainMenu/MainMenu";
 
 function App() {
   return (
-    <div>
-      <Widget />
-    </div>
+    <MainMenu />
   );
 }
 

@@ -1,0 +1,19 @@
+.menuContainer {    
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 3fr 1fr;
+}
+
+.mainmenu {
+    position: absolute;
+    top: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 250px);
+    grid-template-rows: repeat(3, 152px);
+    gap: 30px;
+    width: fit-content;
+    justify-content: center;
+    align-content: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
