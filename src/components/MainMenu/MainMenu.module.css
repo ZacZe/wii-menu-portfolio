@@ -5,15 +5,36 @@
 }
 
 .mainmenu {
+    --widget-gap: clamp(8px, 1.4vmin, 18px);
+    --bottom-panel-space: clamp(100px, 13vw, 180px);
+    --widget-width: min(
+        280px,
+        calc((100vw - (5 * var(--widget-gap))) / 4),
+        calc(((100vh - var(--bottom-panel-space) - (2 * var(--widget-gap)) - 32px) / 3) * 1.64)
+    );
+
+    background: repeating-linear-gradient(
+        to bottom,
+        #ffffff 0,
+        #ffffff 6px,
+        #f3f3f3 6px,
+        #f3f3f3 12px
+    );
     position: absolute;
     top: 0;
+    left: 0;
     display: grid;
-    grid-template-columns: repeat(4, 250px);
-    grid-template-rows: repeat(3, 152px);
-    gap: 30px;
-    width: fit-content;
+    grid-template-columns: repeat(4, var(--widget-width));
+    grid-template-rows: repeat(3, auto);
+    gap: var(--widget-gap);
+    width: 100%;
     justify-content: center;
     align-content: center;
     min-height: 100vh;
+    padding-bottom: var(--bottom-panel-space);
     box-sizing: border-box;
+}
+
+.mainmenu > * {
+    width: 100%;
 }
