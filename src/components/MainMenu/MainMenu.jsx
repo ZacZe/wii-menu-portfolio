@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import ActiveWidget from "../Widget/activewidget.jsx";
 import EmptyWidget from "../Widget/emptywidget.jsx";
 import BottomPanel from "../BottomPanel/BottomPanel.jsx";
+import ChannelScreen from "../ChannelScreen/ChannelScreen.jsx";
 import { channels, PAGE_COUNT, SLOTS_PER_PAGE } from "../../channels";
 import styles from "./MainMenu.module.css";
 
-function WidgetsPanel({ page, hidden }) {
+function WidgetsPanel({ page, hidden, onOpen }) {
     const firstSlot = page * SLOTS_PER_PAGE;
 
     return (
@@ -13,7 +14,14 @@ function WidgetsPanel({ page, hidden }) {
             {Array.from({ length: SLOTS_PER_PAGE }, (_, i) => {
                 const channel = channels[firstSlot + i];
                 return channel
-                    ? <ActiveWidget key={channel.id} title={channel.title} imagePath={channel.image} />
+                    ? (
+                        <ActiveWidget
+                            key={channel.id}
+                            title={channel.title}
+                            imagePath={channel.image}
+                            onOpen={(button) => onOpen(channel, button)}
+                        />
+                    )
                     : <EmptyWidget key={i} />;
             })}
         </div>
@@ -39,17 +47,25 @@ function PageArrow({ direction, onClick }) {
 
 export default function MainMenu() {
     const [page, setPage] = useState(0);
+    /* the open channel and the button it zooms out of, or null on the menu */
+    const [current, setCurrent] = useState(null);
+
+    const openChannel = (channel, origin) => setCurrent({ channel, origin });
+    const closeChannel = useCallback(() => setCurrent(null), []);
 
     return (
-        <main className={styles.menuContainer}>
-            <div className={styles.pages} style={{ transform: `translateX(${-100 * page}%)` }}>
-                {Array.from({ length: PAGE_COUNT }, (_, i) => (
-                    <WidgetsPanel key={i} page={i} hidden={i !== page} />
-                ))}
-            </div>
-            {page > 0 && <PageArrow direction="previous" onClick={() => setPage(page - 1)} />}
-            {page < PAGE_COUNT - 1 && <PageArrow direction="next" onClick={() => setPage(page + 1)} />}
-            <BottomPanel />
-        </main>
+        <>
+            <main className={styles.menuContainer} inert={current !== null}>
+                <div className={styles.pages} style={{ transform: `translateX(${-100 * page}%)` }}>
+                    {Array.from({ length: PAGE_COUNT }, (_, i) => (
+                        <WidgetsPanel key={i} page={i} hidden={i !== page} onOpen={openChannel} />
+                    ))}
+                </div>
+                {page > 0 && <PageArrow direction="previous" onClick={() => setPage(page - 1)} />}
+                {page < PAGE_COUNT - 1 && <PageArrow direction="next" onClick={() => setPage(page + 1)} />}
+                <BottomPanel onOpen={openChannel} />
+            </main>
+            {current && <ChannelScreen channel={current.channel} origin={current.origin} onClosed={closeChannel} />}
+        </>
     );
 }

@@ -2,11 +2,11 @@ import { useId } from "react";
 import { WIDGET_PATH, WIDGET_VIEWBOX } from "./widgetShape";
 import styles from "./widget.module.css";
 
-export default function ActiveWidget({ title, imagePath }) {
+export default function ActiveWidget({ title, imagePath, onOpen }) {
     const clipPathId = useId();
 
     return (
-        <button type="button" className={styles.widgetButton} aria-label={title}>
+        <button type="button" className={styles.widgetButton} aria-label={title} onClick={(event) => onOpen(event.currentTarget)}>
             <svg className={styles.widgetSvg} viewBox={WIDGET_VIEWBOX} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <defs>
                     <clipPath id={clipPathId}>

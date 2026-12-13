@@ -1,0 +1,98 @@
+.frame {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+}
+
+.banner, .plainBanner {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.plainBanner {
+    background: linear-gradient(#ffffff, #d5eef8);
+}
+
+/* ---- title screen ---- */
+.titleScreen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.visible {
+    opacity: 1;
+}
+
+.title {
+    align-self: center;
+    margin: 6vh 4vw 0;
+    padding: 0.2em 1em;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    font-size: clamp(24px, 5vmin, 56px);
+    text-align: center;
+}
+
+.buttonBar {
+    display: flex;
+    flex: none;
+    gap: 4vw;
+    justify-content: center;
+    padding: 2.5vh 4vw;
+    border-top: 4px solid var(--wii-blue);
+    background: linear-gradient(#dfe2e5, #bfc4c9);
+}
+
+.pillButton {
+    width: min(38vw, 420px);
+    padding: 0.55em 0.5em;
+    border: 4px solid var(--wii-blue);
+    border-radius: 999px;
+    background: linear-gradient(#ffffff 40%, #e3e7ea);
+    box-shadow: 0 3px 8px rgba(70, 80, 90, 0.4);
+    font-size: clamp(16px, 3.6vmin, 36px);
+    font-weight: 800;
+    outline: none;
+    transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+
+.pillButton:hover, .pillButton:focus-visible {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 5px rgba(54, 191, 237, 0.45), 0 4px 10px rgba(70, 80, 90, 0.45);
+}
+
+/* ---- channel content ---- */
+.content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    animation: contentFade 0.5s ease-out;
+}
+
+.contentBody {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 6vh 8vw;
+    font-size: 1.15rem;
+}
+
+@keyframes contentFade {
+    from { opacity: 0; }
+}
