@@ -77,9 +77,14 @@ export default function ChannelScreen({ channel, origin, onClosed }) {
 
     return (
         <div ref={frameRef} className={styles.frame} role="dialog" aria-modal="true" aria-label={channel.title}>
-            {channel.image
-                ? <img className={styles.banner} src={channel.image} alt="" />
-                : <div className={styles.plainBanner} />}
+            {/* the channel's picture fades out once zoomed in, then its background fades in */}
+            {channel.image && (
+                <img className={`${styles.picture} ${open ? styles.pictureHidden : ""}`} src={channel.image} alt="" />
+            )}
+            <div
+                className={`${styles.background} ${open ? styles.visible : ""}`}
+                style={channel.background && { backgroundImage: `url("${channel.background}")` }}
+            />
 
             {!started && (
                 <div className={`${styles.titleScreen} ${open ? styles.visible : ""}`} inert={!open}>
