@@ -1,39 +1,29 @@
-/* components and one cascading style sheet */
 import ActiveWidget from "../Widget/activewidget.jsx";
 import EmptyWidget from "../Widget/emptywidget.jsx";
-import BottomPanel from "../BottomPanel/bottomPanel.jsx";
+import BottomPanel from "../BottomPanel/BottomPanel.jsx";
+import { channels, SLOTS_PER_PAGE } from "../../channels";
 import styles from "./MainMenu.module.css";
 
-/* images and stuff */
-import catImage from "../../images/cat.jpg";
-import manImage from "../../images/man.png";
+function WidgetsPanel({ page }) {
+    const firstSlot = page * SLOTS_PER_PAGE;
 
-function WidgetsPanel() {
     return (
         <div className={styles.mainmenu}>
-            <ActiveWidget imagePath={catImage} />
-            <ActiveWidget imagePath={manImage} />
-            <EmptyWidget />
-            <EmptyWidget />
-
-            <EmptyWidget />
-            <EmptyWidget />
-            <EmptyWidget />
-            <EmptyWidget />
-
-            <EmptyWidget />
-            <EmptyWidget />
-            <EmptyWidget />
-            <EmptyWidget />
+            {Array.from({ length: SLOTS_PER_PAGE }, (_, i) => {
+                const channel = channels[firstSlot + i];
+                return channel
+                    ? <ActiveWidget key={channel.id} title={channel.title} imagePath={channel.image} />
+                    : <EmptyWidget key={i} />;
+            })}
         </div>
     );
 }
 
 export default function MainMenu() {
     return (
-        <div className={styles.menuContainer}>
-            <WidgetsPanel />
+        <main className={styles.menuContainer}>
+            <WidgetsPanel page={0} />
             <BottomPanel />
-        </div>
+        </main>
     );
-};
+}

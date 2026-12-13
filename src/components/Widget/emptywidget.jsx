@@ -1,10 +1,22 @@
+import { useId } from "react";
+import { WIDGET_PATH, WIDGET_VIEWBOX } from "./widgetShape";
 import styles from "./widget.module.css";
 
 export default function EmptyWidget() {
+    const gradientId = useId();
+
     return (
-        <div className={styles.widgetContainer}>
-            <svg className={styles.widgetSvg} viewBox="-6 -4 187 114" xmlns="http://www.w3.org/2000/svg">
-                <path className={styles.widgetOutlineEmpty} d="M 9.8438 2.8125 Q 86 0 161.7188 2.8125 Q 168.75 4.2188 170.1563 9.8438 Q 175 52 170.1563 95.625 Q 168.75 101.25 163.125 102.6563 Q 86 106 9.8438 102.6563 Q 4.2188 101.25 2.8125 95.625 Q -2 54 2.8125 9.8438 Q 4.2188 4.2188 9.8438 2.8125 Z" />
+        <div className={styles.widgetContainer} aria-hidden="true">
+            <svg className={styles.widgetSvg} viewBox={WIDGET_VIEWBOX} xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stopColor="#e2e4e6" />
+                        <stop offset="0.5" stopColor="#f1f2f3" />
+                        <stop offset="1" stopColor="#dcdee0" />
+                    </linearGradient>
+                </defs>
+                <path className={styles.widgetOutlineEmpty} d={WIDGET_PATH} fill={`url(#${gradientId})`} />
+                <text className={styles.widgetWatermark} x="86.5" y="65" textAnchor="middle">Wii</text>
             </svg>
         </div>
     );

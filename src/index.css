@@ -1,0 +1,33 @@
+:root {
+    --wii-blue: #36bfed;
+    --wii-grey: #909090;
+    --wii-font: "Nunito", "Arial Rounded MT Bold", "Segoe UI", sans-serif;
+    /* height of the bottom panel, which scales with the window width */
+    --panel-height: 13vw;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: var(--wii-font);
+    color: #6b6b6b;
+    background: #ffffff;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

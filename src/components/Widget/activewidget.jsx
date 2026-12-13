@@ -1,20 +1,20 @@
 import { useId } from "react";
+import { WIDGET_PATH, WIDGET_VIEWBOX } from "./widgetShape";
 import styles from "./widget.module.css";
 
-export default function ActiveWidget( {imagePath} ) {
+export default function ActiveWidget({ title, imagePath }) {
     const clipPathId = useId();
 
     return (
-        <div className={styles.widgetContainer}>
-            <svg className={styles.widgetSvg} viewBox="-6 -4 187 114" xmlns="http://www.w3.org/2000/svg">
+        <button type="button" className={styles.widgetButton} aria-label={title}>
+            <svg className={styles.widgetSvg} viewBox={WIDGET_VIEWBOX} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <defs>
                     <clipPath id={clipPathId}>
-                        <path d="M 9.8438 2.8125 Q 86 0 161.7188 2.8125 Q 168.75 4.2188 170.1563 9.8438 Q 175 52 170.1563 95.625 Q 168.75 101.25 163.125 102.6563 Q 86 106 9.8438 102.6563 Q 4.2188 101.25 2.8125 95.625 Q -2 54 2.8125 9.8438 Q 4.2188 4.2188 9.8438 2.8125 Z" />
+                        <path d={WIDGET_PATH} />
                     </clipPath>
                 </defs>
 
                 <image
-                    className={styles.widgetImage}
                     href={imagePath}
                     x="-6"
                     y="-4"
@@ -24,8 +24,9 @@ export default function ActiveWidget( {imagePath} ) {
                     clipPath={`url(#${clipPathId})`}
                 />
 
-                <path className={styles.widgetOutline} d="M 9.8438 2.8125 Q 86 0 161.7188 2.8125 Q 168.75 4.2188 170.1563 9.8438 Q 175 52 170.1563 95.625 Q 168.75 101.25 163.125 102.6563 Q 86 106 9.8438 102.6563 Q 4.2188 101.25 2.8125 95.625 Q -2 54 2.8125 9.8438 Q 4.2188 4.2188 9.8438 2.8125 Z" />
+                <path className={styles.widgetOutline} d={WIDGET_PATH} />
             </svg>
-        </div>
+            <span className={styles.widgetBubble} aria-hidden="true">{title}</span>
+        </button>
     );
 }

@@ -1,40 +1,44 @@
-.menuContainer {    
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: 3fr 1fr;
-}
-
-.mainmenu {
-    --widget-gap: clamp(8px, 1.4vmin, 18px);
-    --bottom-panel-space: clamp(100px, 13vw, 180px);
-    --widget-width: min(
-        280px,
-        calc((100vw - (5 * var(--widget-gap))) / 4),
-        calc(((100vh - var(--bottom-panel-space) - (2 * var(--widget-gap)) - 32px) / 3) * 1.64)
-    );
-
+.menuContainer {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
     background: repeating-linear-gradient(
         to bottom,
         #ffffff 0,
-        #ffffff 6px,
-        #f3f3f3 6px,
-        #f3f3f3 12px
+        #ffffff 3px,
+        #f1f2f3 3px,
+        #f1f2f3 6px
     );
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: grid;
-    grid-template-columns: repeat(4, var(--widget-width));
-    grid-template-rows: repeat(3, auto);
-    gap: var(--widget-gap);
-    width: 100%;
-    justify-content: center;
-    align-content: center;
-    min-height: 100vh;
-    padding-bottom: var(--bottom-panel-space);
-    box-sizing: border-box;
 }
 
-.mainmenu > * {
+.mainmenu {
+    --columns: 4;
+    --rows: 3;
+    --widget-gap: clamp(4px, 0.8vmin, 14px);
+    --side-space: 6vw; /* room for the page arrows */
+    /* as big as fits both the width and the height; 1.64 is the channel's aspect ratio */
+    --widget-width: min(
+        calc((100vw - 2 * var(--side-space) - (var(--columns) - 1) * var(--widget-gap)) / var(--columns)),
+        calc((100vh - var(--panel-height) - 4vh - (var(--rows) - 1) * var(--widget-gap)) / var(--rows) * 1.64)
+    );
+
+    display: grid;
+    flex: 0 0 100%;
+    grid-template-columns: repeat(var(--columns), var(--widget-width));
+    gap: var(--widget-gap);
     width: 100%;
+    height: 100%;
+    padding: 2vh 0 calc(var(--panel-height) + 1vh);
+    justify-content: center;
+    align-content: center;
+}
+
+/* phones held upright: two wide columns instead of four tiny ones */
+@media (max-aspect-ratio: 3/4) {
+    .mainmenu {
+        --columns: 2;
+        --rows: 6;
+        --side-space: 11vw;
+    }
 }
