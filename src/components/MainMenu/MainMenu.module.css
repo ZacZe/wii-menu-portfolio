@@ -42,3 +42,44 @@
         --side-space: 11vw;
     }
 }
+
+/* all pages sit side by side and slide together */
+.pages {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.arrow {
+    position: absolute;
+    top: calc((100% - var(--panel-height)) / 2);
+    width: 5vw;
+    min-width: 32px;
+    padding: 0.6vw;
+    border: 0;
+    background: none;
+    outline: none;
+    transform: translateY(-50%);
+    transition: transform 0.15s ease-out;
+}
+
+.arrowPrevious { left: 0.4vw; }
+.arrowNext { right: 0.4vw; }
+
+.arrow svg {
+    display: block;
+    width: 100%;
+    fill: #c9eefb;
+    stroke: var(--wii-blue);
+    stroke-width: 4;
+    stroke-linejoin: round;
+    animation: arrowPulse 1.2s ease-in-out infinite alternate;
+}
+
+.arrow:hover, .arrow:focus-visible {
+    transform: translateY(-50%) scale(1.2);
+}
+
+@keyframes arrowPulse {
+    to { fill: #ffffff; }
+}
