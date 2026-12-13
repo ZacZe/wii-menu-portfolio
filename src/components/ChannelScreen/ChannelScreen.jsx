@@ -85,7 +85,7 @@ export default function ChannelScreen({ channel, origin, onClosed }) {
                 <div className={`${styles.titleScreen} ${open ? styles.visible : ""}`} inert={!open}>
                     <h1 className={styles.title}>{channel.title}</h1>
                     <div className={styles.buttonBar}>
-                        <button ref={backRef} type="button" className={styles.pillButton} onClick={close}>Wii Menu</button>
+                        <button ref={backRef} type="button" className={styles.pillButton} onClick={close}>Zii Menu</button>
                         <button type="button" className={styles.pillButton} onClick={() => setStarted(true)}>Start</button>
                     </div>
                 </div>
@@ -102,7 +102,7 @@ export default function ChannelScreen({ channel, origin, onClosed }) {
                         )}
                     </div>
                     <div className={styles.buttonBar}>
-                        <button ref={backRef} type="button" className={styles.pillButton} onClick={close}>Wii Menu</button>
+                        <button ref={backRef} type="button" className={styles.pillButton} onClick={close}>Zii Menu</button>
                     </div>
                 </div>
             )}

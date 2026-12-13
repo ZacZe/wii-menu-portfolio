@@ -35,7 +35,7 @@
 
 .widgetWatermark {
     fill: #cfd2d5;
-    font-family: var(--wii-font);
+    font-family: var(--zii-font);
     font-size: 36px;
     font-weight: 800;
     letter-spacing: -1px;
@@ -43,7 +43,7 @@
 
 .widgetButton:hover .widgetOutline,
 .widgetButton:focus-visible .widgetOutline {
-    stroke: var(--wii-blue);
+    stroke: var(--zii-blue);
     stroke-width: 5;
     animation: outlinePulse 1s ease-in-out infinite alternate;
 }

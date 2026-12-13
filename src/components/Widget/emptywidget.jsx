@@ -16,7 +16,7 @@ export default function EmptyWidget() {
                     </linearGradient>
                 </defs>
                 <path className={styles.widgetOutlineEmpty} d={WIDGET_PATH} fill={`url(#${gradientId})`} />
-                <text className={styles.widgetWatermark} x="86.5" y="65" textAnchor="middle">Wii</text>
+                <text className={styles.widgetWatermark} x="86.5" y="65" textAnchor="middle">Zii</text>
             </svg>
         </div>
     );

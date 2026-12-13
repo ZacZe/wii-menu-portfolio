@@ -70,7 +70,7 @@
     display: block;
     width: 100%;
     fill: #c9eefb;
-    stroke: var(--wii-blue);
+    stroke: var(--zii-blue);
     stroke-width: 4;
     stroke-linejoin: round;
     animation: arrowPulse 1.2s ease-in-out infinite alternate;

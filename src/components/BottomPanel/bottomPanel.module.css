@@ -25,7 +25,7 @@
 
 .bottomPanelLine {
     fill: none;
-    stroke: var(--wii-blue);
+    stroke: var(--zii-blue);
     stroke-width: 4;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -74,7 +74,7 @@
     width: 8.6%;
     aspect-ratio: 1;
     padding: 0;
-    border: max(2px, 0.3vw) solid var(--wii-blue);
+    border: max(2px, 0.3vw) solid var(--zii-blue);
     border-radius: 50%;
     background: radial-gradient(circle at 50% 25%, #ffffff 30%, #e3e7ea 100%);
     box-shadow: 0 0.2vw 0.6vw rgba(70, 80, 90, 0.45), inset 0 -0.3vw 0.6vw rgba(120, 130, 140, 0.25);
@@ -88,7 +88,7 @@
     transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
 }
 
-.wiiButton { left: 4%; }
+.ziiButton { left: 4%; }
 .mailButton { right: 4%; }
 
 .roundButton:hover, .roundButton:focus-visible {
@@ -106,6 +106,6 @@
 
 @media (max-aspect-ratio: 3/4) {
     .roundButton { width: 12%; font-size: 4.2vw; }
-    .wiiButton { left: 1.5%; }
+    .ziiButton { left: 1.5%; }
     .mailButton { right: 1.5%; }
 }

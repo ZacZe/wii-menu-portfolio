@@ -14,7 +14,7 @@ export const channels = [
 ];
 
 /* opened by the round buttons on the bottom panel; they take the same fields */
-export const wiiScreen = { id: "wii", title: "Wii" };
+export const ziiScreen = { id: "zii", title: "Zii" };
 export const mailScreen = { id: "mail", title: "Messages" };
 
 export const SLOTS_PER_PAGE = 12;
