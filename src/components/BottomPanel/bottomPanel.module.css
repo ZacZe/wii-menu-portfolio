@@ -3,16 +3,14 @@
     bottom: 0;
     left: 0;
     width: 100%;
+    /* let clicks through the transparent dip; the buttons turn them back on */
+    pointer-events: none;
 }
 
 .bottomPanelSvg {
     display: block;
     width: 100%;
     height: auto;
-}
-
-.bottomPanelFill {
-    fill: #cccccc;
 }
 
 .bottomPanelDarkLine {
@@ -27,8 +25,87 @@
 
 .bottomPanelLine {
     fill: none;
-    stroke: #36BFED;
+    stroke: var(--wii-blue);
     stroke-width: 4;
     stroke-linecap: round;
     stroke-linejoin: round;
+}
+
+/* ---- clock ---- */
+.segmentOn, .segmentOff {
+    fill: none;
+    stroke: #8b9095;
+    stroke-width: 5;
+    stroke-linecap: round;
+}
+
+.segmentOff {
+    opacity: 0.1;
+}
+
+.clockColon {
+    fill: #8b9095;
+    animation: colonBlink 1s steps(2, jump-none) infinite;
+}
+
+@keyframes colonBlink {
+    from { opacity: 1; }
+    to { opacity: 0.1; }
+}
+
+.clockPeriod {
+    fill: #8b9095;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.date {
+    fill: #7d8388;
+    font-size: 34px;
+    font-weight: 800;
+}
+
+/* ---- round buttons ---- */
+.roundButton {
+    position: absolute;
+    top: 52%;
+    display: grid;
+    place-items: center;
+    width: 8.6%;
+    aspect-ratio: 1;
+    padding: 0;
+    border: max(2px, 0.3vw) solid var(--wii-blue);
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 25%, #ffffff 30%, #e3e7ea 100%);
+    box-shadow: 0 0.2vw 0.6vw rgba(70, 80, 90, 0.45), inset 0 -0.3vw 0.6vw rgba(120, 130, 140, 0.25);
+    color: #8b9095;
+    font-size: 3vw;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    outline: none;
+    pointer-events: auto;
+    transform: translateY(-50%);
+    transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+
+.wiiButton { left: 4%; }
+.mailButton { right: 4%; }
+
+.roundButton:hover, .roundButton:focus-visible {
+    transform: translateY(-50%) scale(1.08);
+    box-shadow: 0 0 0 0.35vw rgba(54, 191, 237, 0.45), 0 0.3vw 0.9vw rgba(70, 80, 90, 0.5);
+}
+
+.roundButton svg {
+    width: 54%;
+    fill: #ffffff;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
+@media (max-aspect-ratio: 3/4) {
+    .roundButton { width: 12%; font-size: 4.2vw; }
+    .wiiButton { left: 1.5%; }
+    .mailButton { right: 1.5%; }
 }
